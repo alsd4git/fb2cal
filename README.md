@@ -55,8 +55,10 @@ uvx --from https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.
 python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl
 ```
 
-The examples are intentionally pinned to a concrete release so the installed artifact is
-reproducible. Replace `v2.0.0` and the wheel filename together when selecting another version.
+The examples select the exact fb2cal wheel from a concrete release. Its dependencies are still
+resolved by the installer; use a checkout with `uv sync --locked` for the development dependency
+versions recorded in `uv.lock`. Replace `v2.0.0` and the wheel filename together when selecting
+another release.
 
 ## Quick start
 
@@ -184,12 +186,14 @@ required.
 ## Upstream and contributions
 
 - Fork repository: [alsd4git/fb2cal](https://github.com/alsd4git/fb2cal)
+- Fork issues: [alsd4git/fb2cal/issues](https://github.com/alsd4git/fb2cal/issues)
 - Original project: [mobeigi/fb2cal](https://github.com/mobeigi/fb2cal)
 - Open issues in the original project: [mobeigi/fb2cal/issues](https://github.com/mobeigi/fb2cal/issues)
 
-Fork-specific pull requests can be opened in this repository. Issues are currently disabled on the
-fork; changes that are small and compatible with the upstream architecture may later be proposed
-upstream as focused pull requests.
+Report fork-specific bugs and feature requests in this repository's issue tracker. Fork-specific
+pull requests are welcome here; small changes compatible with the upstream architecture may later
+be proposed upstream as focused pull requests. Report vulnerabilities privately as described in
+[SECURITY.md](SECURITY.md).
 
 ## License
 
