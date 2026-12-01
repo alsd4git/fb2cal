@@ -23,7 +23,6 @@ classifiers = [
 ]
 urls = { Homepage = "https://github.com/alsd4git/fb2cal", Repository = "https://github.com/alsd4git/fb2cal", Upstream = "https://github.com/mobeigi/fb2cal" }
 dependencies = [
-  "MechanicalSoup>=1.3.0",
   "ics>=0.7.2",
   "requests>=2.31.0",
 ]

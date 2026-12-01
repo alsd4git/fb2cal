@@ -7,6 +7,13 @@ and the maintained fork uses [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ## [Unreleased]
 
+### Changed
+
+- Use the existing Requests session directly for Facebook HTTP calls, preserving
+  cookies, the user-agent, token handling, and export behavior.
+- Remove the unused MechanicalSoup wrapper and its Beautiful Soup, Soup Sieve,
+  and lxml dependencies. Python 3.10 support is retained.
+
 ## [2.0.0] - 2026-08-19
 
 ### Added

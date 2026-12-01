@@ -6,7 +6,6 @@ import logging
 from dataclasses import dataclass
 from typing import Any
 
-import mechanicalsoup
 import requests
 
 from .__init__ import __title__, __version__
@@ -32,20 +31,19 @@ class FacebookClient:
     def __init__(self, session: requests.Session | None = None):
         self.logger = logging.getLogger("fb2cal")
         self.session = session if session is not None else requests.Session()
-        self.browser = mechanicalsoup.StatefulBrowser(session=self.session)
-        self.browser.set_user_agent(f"{__title__}/{__version__}")
+        self.session.headers["User-Agent"] = f"{__title__}/{__version__}"
         self._cached_token: str | None = None
 
     def get_token(self) -> str:
         if self._cached_token:
             return self._cached_token
-        response = self.browser.get(BIRTHDAY_PAGE_URL)
+        response = self.session.get(BIRTHDAY_PAGE_URL)
         self._raise_for_auth_response(response)
         self._cached_token = FacebookDTSGParser.extract(response.text)
         return self._cached_token
 
     def validate_session(self) -> SessionValidation:
-        response = self.browser.get(BIRTHDAY_PAGE_URL)
+        response = self.session.get(BIRTHDAY_PAGE_URL)
         self._raise_for_auth_response(response)
         token = FacebookDTSGParser.extract(response.text)
         self._cached_token = token
@@ -63,7 +61,7 @@ class FacebookClient:
         self, offset_month: int
     ) -> dict[str, Any]:
         payload = build_birthday_payload(offset_month, self.get_token())
-        response = self.browser.post(GRAPHQL_ENDPOINT, data=payload)
+        response = self.session.post(GRAPHQL_ENDPOINT, data=payload)
         if response.status_code != 200:
             raise GraphQLQueryError(
                 f"Facebook GraphQL request returned HTTP {response.status_code}"
