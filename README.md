@@ -4,6 +4,7 @@ Export Facebook birthdays to calendar and contact files.
 
 [![CI](https://github.com/alsd4git/fb2cal/actions/workflows/test-fb2cal.yml/badge.svg)](https://github.com/alsd4git/fb2cal/actions/workflows/test-fb2cal.yml)
 [![Latest release](https://img.shields.io/github/v/release/alsd4git/fb2cal)](https://github.com/alsd4git/fb2cal/releases)
+[![PyPI](https://img.shields.io/pypi/v/fb2cal-fork)](https://pypi.org/project/fb2cal-fork/)
 [![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](https://github.com/alsd4git/fb2cal/blob/main/LICENSE)
 
 This repository is a maintained fork of [mobeigi/fb2cal](https://github.com/mobeigi/fb2cal).
@@ -36,29 +37,34 @@ JSON export of the cookies from a browser session that is already logged in to F
 
 ## Installation
 
-Install the exact wheel published with the tagged GitHub Release:
+### PyPI
+
+Install [`fb2cal-fork`](https://pypi.org/project/fb2cal-fork/) with uv. The command is still
+`fb2cal`. The unqualified `fb2cal` package name on PyPI belongs to the upstream project.
 
 ```bash
-uv tool install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
+uv tool install fb2cal-fork
 fb2cal --help
 ```
 
 For a one-off run without keeping the tool installed:
 
 ```bash
-uvx --from https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl fb2cal --help
+uvx --from fb2cal-fork fb2cal --help
 ```
 
-`pip` can install the same wheel when preferred:
+With pip, use `python -m pip install fb2cal-fork`, preferably in a virtual environment.
+
+### GitHub Release
+
+To install a specific GitHub artifact directly, use the wheel URL from the chosen release:
 
 ```bash
-python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
+uv tool install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
 ```
 
-The examples select the exact fb2cal wheel from a concrete release. Its dependencies are still
-resolved by the installer; use a checkout with `uv sync --locked` for the development dependency
-versions recorded in `uv.lock`. When selecting another release, copy the exact wheel URL from its
-GitHub Release page.
+The wheel URL pins the artifact, not its dependencies. Use a checkout with `uv sync --locked`
+for the development dependency versions recorded in `uv.lock`.
 
 ## Quick start
 
@@ -167,9 +173,6 @@ This fork ships wheel and source distributions through tagged GitHub Releases. N
 distribution name `fb2cal-fork`; the command and Python module are still `fb2cal`. The `fb2cal`
 distribution on PyPI belongs to upstream. Use separate environments if you need both variants
 because they install the same command and module.
-
-For versions listed on [PyPI](https://pypi.org/project/fb2cal-fork/#history), run
-`uvx --from fb2cal-fork fb2cal --help` or install with `uv tool install fb2cal-fork`.
 
 CI runs tests on Linux, macOS, and Windows with Python 3.11–3.15, plus Python
 3.10 on Linux. On Linux, CI builds the distributions on Python 3.15 and tests
