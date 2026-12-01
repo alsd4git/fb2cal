@@ -164,9 +164,12 @@ The test suite is fully offline and contains no Facebook credentials or personal
 ## Packaging and releases
 
 This fork ships wheel and source distributions through tagged GitHub Releases. New builds use the
-distribution name `fb2cal-fork`; the command and Python module are still `fb2cal`. The fork is not
-published to PyPI. The `fb2cal` distribution on PyPI belongs to upstream. Use separate environments
-if you need both variants because they install the same command and module.
+distribution name `fb2cal-fork`; the command and Python module are still `fb2cal`. The `fb2cal`
+distribution on PyPI belongs to upstream. Use separate environments if you need both variants
+because they install the same command and module.
+
+For versions listed on [PyPI](https://pypi.org/project/fb2cal-fork/#history), run
+`uvx --from fb2cal-fork fb2cal --help` or install with `uv tool install fb2cal-fork`.
 
 CI runs tests on Linux, macOS, and Windows with Python 3.11–3.15, plus Python
 3.10 on Linux. On Linux, CI builds the distributions on Python 3.15 and tests
