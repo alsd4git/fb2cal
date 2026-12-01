@@ -9,7 +9,7 @@ __license__ = "GPL-3.0-or-later"
 __maintainer__ = "Alessandro Digilio"
 __status__ = "Production"
 __title__ = "fb2cal"
-__version_info__ = (2, 0, 0)
+__version_info__ = (2, 0, 1)
 __version__ = ".".join(map(str, __version_info__))
 
 __github_url__ = "https://github.com/alsd4git/fb2cal"

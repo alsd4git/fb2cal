@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "fb2cal-fork"
-version = "2.0.0"
+version = "2.0.1"
 description = "Maintained fork of fb2cal for exporting Facebook birthdays to calendar and contact files"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -24,8 +24,11 @@ classifiers = [
 ]
 urls = { Homepage = "https://github.com/alsd4git/fb2cal", Repository = "https://github.com/alsd4git/fb2cal", Upstream = "https://github.com/mobeigi/fb2cal" }
 dependencies = [
+  # Keep the fixed versions required when installing from a wheel or sdist.
+  "certifi>=2026.10.18",
   "ics>=0.7.2",
   "requests>=2.31.0",
+  "urllib3>=2.8.0",
 ]
 
 [project.scripts]

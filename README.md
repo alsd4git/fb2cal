@@ -39,20 +39,20 @@ JSON export of the cookies from a browser session that is already logged in to F
 Install the exact wheel published with the tagged GitHub Release:
 
 ```bash
-uv tool install https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl
+uv tool install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
 fb2cal --help
 ```
 
 For a one-off run without keeping the tool installed:
 
 ```bash
-uvx --from https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl fb2cal --help
+uvx --from https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl fb2cal --help
 ```
 
 `pip` can install the same wheel when preferred:
 
 ```bash
-python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl
+python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
 ```
 
 The examples select the exact fb2cal wheel from a concrete release. Its dependencies are still
@@ -164,9 +164,12 @@ The test suite is fully offline and contains no Facebook credentials or personal
 ## Packaging and releases
 
 This fork ships wheel and source distributions through tagged GitHub Releases. New builds use the
-distribution name `fb2cal-fork`; the command and Python module are still `fb2cal`. The fork is not
-published to PyPI. The `fb2cal` distribution on PyPI belongs to upstream. Use separate environments
-if you need both variants because they install the same command and module.
+distribution name `fb2cal-fork`; the command and Python module are still `fb2cal`. The `fb2cal`
+distribution on PyPI belongs to upstream. Use separate environments if you need both variants
+because they install the same command and module.
+
+For versions listed on [PyPI](https://pypi.org/project/fb2cal-fork/#history), run
+`uvx --from fb2cal-fork fb2cal --help` or install with `uv tool install fb2cal-fork`.
 
 CI runs tests on Linux, macOS, and Windows with Python 3.11–3.15, plus Python
 3.10 on Linux. On Linux, CI builds the distributions on Python 3.15 and tests
@@ -182,8 +185,16 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-The tag workflow creates a GitHub Release with wheel and sdist artifacts. No PyPI credentials are
-required.
+The tag workflow creates a GitHub Release with wheel and sdist artifacts. It does not publish to
+PyPI. Maintainers can run the separate **Publish to PyPI** workflow manually from `main` after
+verifying both assets on the matching stable GitHub Release. It uploads those same files rather
+than rebuilding them.
+
+For the first PyPI publication, configure a
+[pending Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+for project `fb2cal-fork`, owner `alsd4git`, repository `fb2cal`, workflow `publish-pypi.yml`,
+and GitHub environment `pypi`. Restrict that environment to `main` and complete the publication
+only after maintainer approval. No PyPI API token is needed.
 
 ## Upstream and contributions
 
