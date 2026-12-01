@@ -182,8 +182,16 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-The tag workflow creates a GitHub Release with wheel and sdist artifacts. No PyPI credentials are
-required.
+The tag workflow creates a GitHub Release with wheel and sdist artifacts. It does not publish to
+PyPI. Maintainers can run the separate **Publish to PyPI** workflow manually from `main` after
+verifying both assets on the matching stable GitHub Release. It uploads those same files rather
+than rebuilding them.
+
+For the first PyPI publication, configure a
+[pending Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
+for project `fb2cal-fork`, owner `alsd4git`, repository `fb2cal`, workflow `publish-pypi.yml`,
+and GitHub environment `pypi`. Restrict that environment to `main` and complete the publication
+only after maintainer approval. No PyPI API token is needed.
 
 ## Upstream and contributions
 
