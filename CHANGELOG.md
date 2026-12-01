@@ -9,6 +9,8 @@ and the maintained fork uses [Semantic Versioning](https://semver.org/spec/v2.0.
 
 ### Changed
 
+- Package this fork as `fb2cal-fork` while keeping the `fb2cal` command and Python
+  module unchanged.
 - Use the existing Requests session directly for Facebook HTTP calls, preserving
   cookies, the user-agent, token handling, and export behavior.
 - Remove the unused MechanicalSoup wrapper and its Beautiful Soup, Soup Sieve,

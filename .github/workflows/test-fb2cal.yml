@@ -39,7 +39,7 @@ jobs:
         run: uv run pytest -q
 
   package:
-    name: Build distributions
+    name: Build and verify distributions
     runs-on: ubuntu-24.04
     steps:
       - name: Check out repository
@@ -66,3 +66,13 @@ jobs:
 
       - name: Validate distributions
         run: uvx --from twine twine check dist/*
+
+      - name: Install wheel and sdist and run the CLI
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          for python_version in 3.10 3.15; do
+            for artifact in "$GITHUB_WORKSPACE"/dist/fb2cal_fork-*.whl "$GITHUB_WORKSPACE"/dist/fb2cal_fork-*.tar.gz; do
+              uv tool run --isolated --python "$python_version" --from "$artifact" fb2cal --help
+            done
+          done
