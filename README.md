@@ -39,20 +39,20 @@ JSON export of the cookies from a browser session that is already logged in to F
 Install the exact wheel published with the tagged GitHub Release:
 
 ```bash
-uv tool install https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl
+uv tool install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
 fb2cal --help
 ```
 
 For a one-off run without keeping the tool installed:
 
 ```bash
-uvx --from https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl fb2cal --help
+uvx --from https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl fb2cal --help
 ```
 
 `pip` can install the same wheel when preferred:
 
 ```bash
-python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.0/fb2cal-2.0.0-py3-none-any.whl
+python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.1/fb2cal_fork-2.0.1-py3-none-any.whl
 ```
 
 The examples select the exact fb2cal wheel from a concrete release. Its dependencies are still
