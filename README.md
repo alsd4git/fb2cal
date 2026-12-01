@@ -4,7 +4,7 @@ Export Facebook birthdays to calendar and contact files.
 
 [![CI](https://github.com/alsd4git/fb2cal/actions/workflows/test-fb2cal.yml/badge.svg)](https://github.com/alsd4git/fb2cal/actions/workflows/test-fb2cal.yml)
 [![Latest release](https://img.shields.io/github/v/release/alsd4git/fb2cal)](https://github.com/alsd4git/fb2cal/releases)
-[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![License: GPL-3.0](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](https://github.com/alsd4git/fb2cal/blob/main/LICENSE)
 
 This repository is a maintained fork of [mobeigi/fb2cal](https://github.com/mobeigi/fb2cal).
 The upstream project is preserved as a reference and as a possible source of focused upstream
@@ -57,8 +57,8 @@ python -m pip install https://github.com/alsd4git/fb2cal/releases/download/v2.0.
 
 The examples select the exact fb2cal wheel from a concrete release. Its dependencies are still
 resolved by the installer; use a checkout with `uv sync --locked` for the development dependency
-versions recorded in `uv.lock`. Replace `v2.0.0` and the wheel filename together when selecting
-another release.
+versions recorded in `uv.lock`. When selecting another release, copy the exact wheel URL from its
+GitHub Release page.
 
 ## Quick start
 
@@ -163,14 +163,16 @@ The test suite is fully offline and contains no Facebook credentials or personal
 
 ## Packaging and releases
 
-This fork publishes wheel and source distributions through tagged GitHub Releases. It intentionally
-does not publish the fork as `fb2cal` on PyPI because that distribution name belongs to the upstream
-maintainer.
+This fork ships wheel and source distributions through tagged GitHub Releases. New builds use the
+distribution name `fb2cal-fork`; the command and Python module are still `fb2cal`. The fork is not
+published to PyPI. The `fb2cal` distribution on PyPI belongs to upstream. Use separate environments
+if you need both variants because they install the same command and module.
 
 CI runs tests on Linux, macOS, and Windows with Python 3.11–3.15, plus Python
-3.10 on Linux; formatting, lint, syntax and distribution checks run once on
-Linux with Python 3.15. To prepare a new release, record user-visible changes
-in [CHANGELOG.md](CHANGELOG.md), update the project version, verify the build,
+3.10 on Linux. On Linux, CI builds the distributions on Python 3.15 and tests
+installing and running each one with Python 3.10 and 3.15. To prepare a new release,
+record user-visible changes in the [changelog](https://github.com/alsd4git/fb2cal/blob/main/CHANGELOG.md),
+update the project version, verify the build,
 and push a matching tag:
 
 ```bash
@@ -193,7 +195,7 @@ required.
 Report fork-specific bugs and feature requests in this repository's issue tracker. Fork-specific
 pull requests are welcome here; small changes compatible with the upstream architecture may later
 be proposed upstream as focused pull requests. Report vulnerabilities privately as described in
-[SECURITY.md](SECURITY.md).
+[SECURITY.md](https://github.com/alsd4git/fb2cal/blob/main/SECURITY.md).
 
 ## License
 
