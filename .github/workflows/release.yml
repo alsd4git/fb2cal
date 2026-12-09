@@ -45,7 +45,7 @@ jobs:
         run: uv build
 
       - name: Validate distributions
-        run: uvx --from twine twine check dist/*
+        run: uvx --from twine twine check --strict dist/*
 
       - name: Retain verified release artifacts
         uses: actions/upload-artifact@v7
