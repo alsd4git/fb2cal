@@ -188,10 +188,14 @@ git tag -a vX.Y.Z -m "Release vX.Y.Z"
 git push origin vX.Y.Z
 ```
 
-The tag workflow creates a GitHub Release with wheel and sdist artifacts. It does not publish to
-PyPI. Maintainers can run the separate **Publish to PyPI** workflow manually from `main` after
-verifying both assets on the matching stable GitHub Release. It uploads those same files rather
-than rebuilding them.
+The tag workflow creates the GitHub Release and retains the verified wheel and sdist. Its
+successful completion starts **Publish to PyPI**, which checks that both release assets match the
+verified artifacts before uploading them. If automatic publication did not start and the version
+is absent from PyPI, dispatch recovery on `main` before the artifacts expire:
+
+```bash
+gh workflow run publish-pypi.yml --ref main -f release-tag=vX.Y.Z
+```
 
 For the first PyPI publication, configure a
 [pending Trusted Publisher](https://docs.pypi.org/trusted-publishers/creating-a-project-through-oidc/)
