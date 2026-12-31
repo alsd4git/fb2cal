@@ -174,8 +174,12 @@ distribution name `fb2cal-fork`; the command and Python module are still `fb2cal
 distribution on PyPI belongs to upstream. Use separate environments if you need both variants
 because they install the same command and module.
 
-CI runs tests on Linux, macOS, and Windows with Python 3.11–3.15, plus Python
-3.10 on Linux. On Linux, CI builds the distributions on Python 3.15 and tests
+The main CI runs tests on Linux and Windows with Python 3.11–3.15, plus Python
+3.10 on Linux. A separate [macOS workflow](https://github.com/alsd4git/fb2cal/actions/workflows/macos.yml)
+tests Python 3.11–3.15 on Intel for pull requests and pushes to main. To test
+on Apple Silicon, run that workflow manually with `apple_silicon` enabled.
+
+On Linux, CI builds the distributions on Python 3.15 and tests
 installing and running each one with Python 3.10 and 3.15. To prepare a new release,
 record user-visible changes in the [changelog](https://github.com/alsd4git/fb2cal/blob/main/CHANGELOG.md),
 update the project version, verify the build,
